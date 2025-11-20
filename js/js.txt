@@ -1,0 +1,90 @@
+// ===== MENU MOBILE =====
+const menuBtn = document.getElementById('menu-btn');
+const menu = document.getElementById('menu');
+
+menuBtn.addEventListener('click', () => {
+  menu.classList.toggle('active');
+});
+
+// ===== SCROLL SUAVE PARA O TOPO =====
+const linkInicio = document.getElementById('link-inicio');
+if (linkInicio) {
+  linkInicio.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelector('#topo').scrollIntoView({
+      behavior: 'smooth'
+    });
+  });
+}
+const icon = '</>'
+
+// ===== ANIMAÇÃO FADE-UP =====
+document.addEventListener("DOMContentLoaded", () => {
+  const fadeUps = document.querySelectorAll('.fade-up');
+
+  // Se IntersectionObserver for suportado
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target); // Evita reaplicar várias vezes
+        }
+      });
+    }, { threshold: 0.2 });
+
+    fadeUps.forEach(el => observer.observe(el));
+  } 
+  // Fallback (caso o browser não suporte)
+  else {
+    fadeUps.forEach(el => el.classList.add('show'));
+  }
+
+  // Garante que todos que já estão visíveis na tela apareçam
+  fadeUps.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      el.classList.add('show');
+    }
+  });
+});
+
+
+
+// ===== INTEGRAÇÃO WHATSAPP =====
+  document.getElementById("leadForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nome = document.getElementById("nome").value.trim();
+    const whatsapp = document.getElementById("whatsapp").value.trim();
+    const servico = document.getElementById("servico").value;
+
+    if (!servico) {
+      alert("Selecione um serviço antes de enviar.");
+      return;
+    }
+
+    // ✅ Número fixo da Code Up (substitua pelo seu)
+    const numeroCodeUp = "5581991803406"; // formato com DDI e DDD, sem + ou traços
+
+    // Mensagens personalizadas para cada serviço
+    const mensagens = {
+      site: "Olá! Desejo um orçamento para desenvolvimento de um *Site Profissional*",
+      landing: "Olá! Tenho interesse em uma *Landing Page* para captação de clientes",
+      portfolio: "Olá! Gostaria de um *Portfólio Personalizado* para apresentar meus serviços",
+      automacao: "Olá! Quero saber mais sobre as *Automações de Processos*",
+      trafego: "Olá! Tenho interesse em *Gestão de Tráfego Pago*",
+      crediario: "Olá! Gostaria de informações sobre *Crediário para Empresas*"
+    };
+
+    // Monta a mensagem final
+    const mensagemFinal = encodeURIComponent(
+      `${mensagens[servico]}\n *Me Chamo:* ${nome}\n`
+    );
+
+    // Monta o link final do WhatsApp
+    const link = `https://wa.me/${numeroCodeUp}?text=${mensagemFinal}`;
+
+    // Abre o WhatsApp em nova aba
+    window.open(link, "_blank");
+  });

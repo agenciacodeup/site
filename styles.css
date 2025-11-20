@@ -1,0 +1,619 @@
+:root {
+  --primary: #ffffff;
+  --accent: #00bfa6;
+  --bg-dark: #0f0f0f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  scroll-behavior: smooth;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #0f0f0f 0%, #00bfa6 120%);
+  color: var(--primary);
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+header {
+  width: 100%;
+  position: relative; /* ← antes era fixed */
+  background: rgba(15, 15, 15, 0.95);
+  box-shadow: 0 1px 8px rgba(0,0,0,0.4);
+  z-index: 10;
+  backdrop-filter: blur(6px);
+}
+
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+}
+
+.logo-text {
+  color: var(--accent);
+  text-transform: uppercase;
+  width: 6rem;
+}
+
+/* ===== MENU ===== */
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 42px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 400;
+  font-size: 15.5px;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* ===== BOTÃO HEADER ===== */
+.actions .cta {
+  background: linear-gradient(90deg, #08566e, #00bfa6);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  box-shadow: 0 0 20px #08566e;
+  transition: all 0.3s ease;
+}
+
+.actions .cta:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 28px #00bfa6;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px; /* reduzido para compensar o header */
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #000000 0%, #004c3f 100%);
+}
+
+
+.hero-content {
+  max-width: 900px;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.hero h1 .highlight {
+  color: #00bfa6;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  color: #ddd;
+}
+
+/* ===== PARCEIROS ===== */
+.partners {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.partners img {
+  height: 40px;
+}
+
+/* ===== FORM + SERVIÇOS ===== */
+#servicos {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #000000 0%, #004c3f 100%);
+  color: #fff;
+  min-height: 70vh;
+}
+
+.servicos-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+/* FORMULÁRIO */
+.form-wrapper {
+  flex: 1;
+  min-width: 320px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 400px;
+  backdrop-filter: blur(6px);
+}
+
+.form-wrapper h2 {
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 24px;
+  font-size: 1.4rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background-color: #1d1d1d;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+/* SETA CUSTOMIZADA DO SELECT */
+.form-group select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%23ffffff' height='16' width='16' xmlns='http://www.w3.org/2000/svg'><path d='M4 6l4 4 4-4z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px;
+  cursor: pointer;
+  padding-right: 38px;
+}
+
+/* ===== BOTÃO ===== */
+.lead-form .cta {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  background: linear-gradient(90deg, #08566e, #00bfa6);
+  color: #ddd;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 28px;
+  transition: all 0.3s ease;
+  cursor: pointer; /* 👈 adiciona a mãozinha */
+}
+
+
+.lead-form .cta:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.form-note {
+  font-size: 0.8rem;
+  color: #ccc;
+  margin-top: 10px;
+}
+
+/* ===== SERVIÇOS ===== */
+.servicos-content {
+  flex: 2;
+  min-width: 320px;
+  text-align: left;
+}
+
+.servicos-content h2 {
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.cards-servicos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: #000;
+  border-radius: 14px;
+  padding: 28px 20px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 255, 204, 0.3);
+}
+
+.card h3 {
+  color: var(--accent);
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #e8e8e8;
+  font-size: 0.95rem;
+}
+
+/* ===== MENU MOBILE ===== */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 960px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  nav {
+    position: absolute;
+    top: 100%; /* ⬅️ CORREÇÃO: agora o menu abre logo abaixo do header */
+    left: 0;
+    background: rgba(0, 0, 0, 0.95);
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    z-index: 9;
+  }
+
+  nav.active {
+    max-height: 200px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .actions {
+    display: none;
+  }
+
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .servicos-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .servicos-content {
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 1.5rem;
+  }
+  .lead-form .cta {
+    width: 100%;
+  }
+  .form-wrapper {
+    padding: 30px 20px;
+  }
+}
+
+/* ===== QUEM SOMOS ===== */
+.quemsomos {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #000000 0%, #004c3f 100%);
+  color: #fff;
+  text-align: center;
+}
+
+.quemsomos-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Subtítulo motivacional */
+.quemsomos .subtitulo {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+/* Título principal */
+.quemsomos h2 {
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 30px;
+}
+
+.quemsomos h2 span {
+  color: var(--accent);
+}
+
+/* Caixa de destaque com brilho animado */
+.descricao-box {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 30px 24px;
+  max-width: 850px;
+  margin: 0 auto 60px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+}
+
+/* Efeito de brilho nas bordas */
+.descricao-box .brilho-borda {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 2px;
+  background: linear-gradient(130deg, #00ffcc, #00785a, #00ffcc);
+  background-size: 300% 300%;
+  animation: brilhoAnimado 5s linear infinite;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@keyframes brilhoAnimado {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.descricao-box .descricao {
+  font-size: 1.05rem;
+  color: #ddd;
+  line-height: 1.7;
+  position: relative;
+  z-index: 2;
+}
+
+/* Cards */
+.cards-quemsomos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+.card-qm {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 32px 22px;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.card-qm:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(0, 255, 204, 0.3);
+}
+
+.card-qm .icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 14px;
+  color: var(--accent);
+}
+
+.card-qm h3 {
+  color: var(--accent);
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.card-qm p {
+  color: #e8e8e8;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ===== ANIMAÇÃO FADE-UP ===== */
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.7s ease-out;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+  .quemsomos h2 {
+    font-size: 1.8rem;
+  }
+  .descricao-box {
+    padding: 24px 18px;
+  }
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: #0b0b0b;
+  color: #fff;
+  text-align: center;
+  padding-top: 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-top {
+  background: linear-gradient(90deg, #004c3f, #00bfa6);
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.footer-cta {
+  background: #00bfa6;
+  color: #000;
+  font-weight: 600;
+  padding: 16px 50px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 25px rgba(0, 255, 200, 0.3);
+}
+
+.footer-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 35px rgba(0, 255, 200, 0.6);
+}
+
+/* Conteúdo principal do footer */
+.footer-content {
+  padding: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-logo {
+  font-size: 2.2rem;
+  color: var(--accent);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.footer-subtitle {
+  font-size: 0.95rem;
+  color: #bbb;
+  margin-bottom: 22px;
+}
+
+/* Ícones sociais */
+.footer-social a {
+  display: inline-block;
+  margin: 4px; /* agora os ícones ficam mais próximos */
+}
+
+
+/* Parte inferior */
+.footer-bottom {
+  margin-top: 30px;
+  background: #000;
+  padding: 18px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-bottom p {
+  font-size: 0.9rem;
+  color: #ccc;
+  margin: 0;
+}
+
+.footer-bottom-btn {
+  background: linear-gradient(90deg, #08566e, #00bfa6);
+  color: #fff;
+  font-weight: 500;
+  padding: 10px 26px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-bottom-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 255, 200, 0.5);
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+  .footer-cta {
+    width: 90%;
+  }
+  .footer-logo {
+    font-size: 1.8rem;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
+
+.footer-icone {
+  width: 32px;  /* ajuste do tamanho */
+  height: 32px;
+}
+
+.footer-bottom {
+  position: fixed;      /* fixa no fundo da tela */
+  bottom: 0;            /* gruda na base */
+  left: 0;
+  width: 100%;
+  background: #000;
+  padding: 18px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  z-index: 1000;        /* garante que fique acima do conteúdo */
+}
+
+/* ===== CARD ESPECIAL - CREDIÁRIO ===== */
+.crediario-card {
+    background: #000;
+    border-radius: 14px;
+    padding: 28px 20px;
+    transition: transform 0.25s 
+    ease, box-shadow 0.25s 
+    ease;
+}
+
+.crediario-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 25px rgba(0, 255, 200, 0.5);
+}
